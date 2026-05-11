@@ -21,7 +21,7 @@ public class CitaMedicaController {
 
     // POST /api/v1/citas → agendar nueva cita
     @PostMapping
-    @PreAuthorize("hasAnyRole('PACIENTE','FUNCIONARIO')")
+    @PreAuthorize("hasAnyRole('PACIENTE','FUNCIONARIO','MEDICO')")
     public ResponseEntity<CitaMedica> agendar(@Valid @RequestBody CitaMedicaDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
             .body(citaMedicaService.agendar(dto));
@@ -65,7 +65,7 @@ public class CitaMedicaController {
 
     // PUT /api/v1/citas/{id}/confirmar
     @PutMapping("/{id}/confirmar")
-    @PreAuthorize("hasAnyRole('FUNCIONARIO','MEDICO')")
+    @PreAuthorize("hasAnyRole('FUNCIONARIO','MEDICO', 'PACIENTE')")
     public ResponseEntity<CitaMedica> confirmar(@PathVariable Long id) {
         return ResponseEntity.ok(citaMedicaService.confirmar(id));
     }
@@ -79,7 +79,7 @@ public class CitaMedicaController {
 
     // PUT /api/v1/citas/{id}/cancelar?motivo=...
     @PutMapping("/{id}/cancelar")
-    @PreAuthorize("hasAnyRole('FUNCIONARIO','ADMIN_HOSPITAL','PACIENTE')")
+    @PreAuthorize("hasAnyRole('FUNCIONARIO','ADMIN_HOSPITAL','PACIENTE','MEDICO')")
     public ResponseEntity<CitaMedica> cancelar(
             @PathVariable Long id,
             @RequestParam(defaultValue = "Sin motivo especificado") String motivo) {

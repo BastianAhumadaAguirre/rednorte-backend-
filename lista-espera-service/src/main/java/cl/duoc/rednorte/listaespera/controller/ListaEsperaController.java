@@ -116,6 +116,17 @@ public class ListaEsperaController {
     //  (solo para administradores — en producción
     //  preferir el cambio de estado)
     // ─────────────────────────────────────────────────
+
+    // GET /api/v1/lista-espera/especialidad/{especialidad}
+    // Retorna solicitudes pendientes filtradas por especialidad
+    @GetMapping("/especialidad/{especialidad}")
+    @PreAuthorize("hasAnyRole('MEDICO','FUNCIONARIO','ADMIN_HOSPITAL')")
+    public ResponseEntity<List<ListaEspera>> obtenerPorEspecialidad(
+            @PathVariable String especialidad) {
+        return ResponseEntity.ok(listaEsperaService.obtenerPorEspecialidad(especialidad));
+    }
+
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN_HOSPITAL','ADMIN_SOFTWARE')")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {

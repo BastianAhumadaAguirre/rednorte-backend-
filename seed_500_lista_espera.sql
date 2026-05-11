@@ -15,7 +15,7 @@
 
 DO $$
 DECLARE
-  uid_start  BIGINT := :uid_start;
+  uid_start  BIGINT := 1;
   uid        BIGINT;
   i          INT;
   le_id      BIGINT;

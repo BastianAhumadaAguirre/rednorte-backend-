@@ -9,6 +9,7 @@ import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 @RestController
 @RequestMapping("/api/v1/medicos")
@@ -27,6 +28,12 @@ public class MedicoController {
     @PreAuthorize("hasAnyRole('FUNCIONARIO','MEDICO','ADMIN_HOSPITAL','PACIENTE')")
     public ResponseEntity<Medico> obtenerPorId(@PathVariable Long id) {
         return ResponseEntity.ok(medicoService.obtenerPorId(id));
+    }
+
+    @GetMapping("/mi-perfil")
+    @PreAuthorize("hasRole('MEDICO')")
+    public ResponseEntity<Medico> miPerfil(@AuthenticationPrincipal String email) {
+    return ResponseEntity.ok(medicoService.obtenerPorEmail(email));
     }
 
     @GetMapping("/especialidad/{especialidad}")

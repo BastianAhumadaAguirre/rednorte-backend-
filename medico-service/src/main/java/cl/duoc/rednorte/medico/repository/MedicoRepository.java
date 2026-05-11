@@ -10,6 +10,7 @@ import java.util.Optional;
 public interface MedicoRepository extends JpaRepository<Medico, Long> {
     Optional<Medico> findByRut(String rut);
     Optional<Medico> findByUsuarioId(Long usuarioId);
+    Optional<Medico> findByEmail(String email);
     List<Medico> findByEspecialidad(String especialidad);
     List<Medico> findByActivo(Boolean activo);
     Boolean existsByRut(String rut);

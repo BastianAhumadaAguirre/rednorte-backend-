@@ -94,6 +94,12 @@ public class ListaEsperaService {
         return repo.save(s);
     }
 
+    public List<ListaEspera> obtenerPorEspecialidad(String especialidad) {
+    log.info("Buscando solicitudes pendientes para especialidad: {}", especialidad);
+    return repo.findByEspecialidadAndEstadoOrderByPrioridadAsc(
+        especialidad, EstadoSolicitud.PENDIENTE);
+    }
+
     public void eliminar(Long id) {
         obtenerPorId(id);
         repo.deleteById(id);

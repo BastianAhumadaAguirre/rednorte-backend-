@@ -32,6 +32,11 @@ public class MedicoService {
             .orElseThrow(() -> new RuntimeException("Médico no encontrado: " + id));
     }
 
+    public Medico obtenerPorEmail(String email) {
+    return medicoRepository.findByEmail(email)
+        .orElseThrow(() -> new RuntimeException("Médico no encontrado: " + email));
+}
+
     public Medico crear(MedicoDTO dto) {
         if (medicoRepository.existsByRut(dto.getRut())) {
             throw new RuntimeException("Ya existe médico con RUT: " + dto.getRut());
